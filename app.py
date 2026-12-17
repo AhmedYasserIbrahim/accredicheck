@@ -8,11 +8,9 @@ import io
 
 app = Flask(__name__)
 
-# Initialize OpenAI client with base URL for Azure OpenAI
-client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY"),  # Read from environment variable
-    base_url="https://api.openai.com/v1"  # Optional, default already points here
-)
+# The API key is read from the environment; see .env.example.
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+MODEL = os.getenv("OPENAI_MODEL", "gpt-4-turbo-preview")
 
 # Load assessment questions
 with open('backend/questions.json', 'r') as f:
@@ -56,7 +54,7 @@ def generate_recommendations():
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4-turbo-preview",
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
@@ -209,7 +207,7 @@ def generate_report():
 
         # Call OpenAI API
         response = client.chat.completions.create(
-            model="gpt-4-turbo-preview",
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
@@ -840,7 +838,7 @@ def ask_ai():
                     - Keep responses concise, professional, and to the point. """
 
         response = client.chat.completions.create(
-            model="gpt-4-turbo-preview",
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
